@@ -133,6 +133,17 @@
     color: var(--accent1-color);
 }
 
+#service-container {
+    padding: 0 1rem;
+}
+
+.services-page {
+    padding: 0 1rem;
+    margin: 0 auto;
+    max-width: 1200px;
+    text-align: center;
+}
+
 .service-card {
     display: flex;
     flex-direction: column;

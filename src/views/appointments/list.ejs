@@ -1,8 +1,28 @@
 <%- include('../partials/header') %>
+<%- include('../partials/head') %>
 
 <main>
     <h1 class="primary-heading">Appointments</h1>
-    <p>View</p>
+    <p>View your appointments and select one to see its details.</p>
+
+
+    <div class="appointment-list">
+        <% appointments.forEach(appointment => { %>
+            <div class="appointment-card">
+                <h2>
+                    <a href="/appointments/<%= appointment.id %>">
+                        Appointment #<%= appointment.id %>
+                    </a>    
+                </h2>
+                <p><strong>Date:</strong> <%= appointment.appointment_date %></p>
+                <p><strong>Stylist:</strong> <%= appointment.stylist_name %></p>
+                <p><strong>Service:</strong> <%= appointment.service_name %></p>
+                <p><strong>Status:</strong> <%= appointment.status %></p>
+        
+
+            </div>
+        <% }); %>
+        
 </main>
 
 <%- include('../partials/footer') %>

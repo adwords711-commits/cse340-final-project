@@ -4,15 +4,38 @@ import {
         createAppointment
         } from '../../models/appointments/appointment.js';
 
-// Route handler for the appointments listing page
-const appointmentsPage = async (req, res) => {
-    const appointments = await getAllAppointments();
+const appointmentsPage = (req, res) => {
+    const appointments = [
+        {
+            id: 1,
+            appointment_date: 'November 28, 2026',
+            stylist_name: 'Test Stylist',
+            service_name: 'Haircut',
+            status: 'Pending'
+        },
+        {
+            id: 2,
+            appointment_date: 'November 30, 2026',
+            stylist_name: 'Another Stylist',
+            service_name: 'Hair Coloring',
+            status: 'Confirmed'
+        }
+    ];
 
     res.render('appointments/list', {
         title: 'Appointments',
         appointments: appointments
     });
-};
+};        
+// Route handler for the appointments listing page
+//const appointmentsPage = async (req, res) => {
+//    const appointments = await getAllAppointments();
+//
+//    res.render('appointments/list', {
+//        title: 'Appointments',
+//        appointments: appointments
+//    });
+//};
 
 const appointmentDetailPage = (req, res) => {
     res.render('appointments/detail', {

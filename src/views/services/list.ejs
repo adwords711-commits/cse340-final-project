@@ -1,4 +1,5 @@
 <%- include('../partials/header') %>
+<%- include('../partials/head') %>
         <div id="hero">
             <div id="hero-box">
                 <picture>
@@ -14,18 +15,21 @@
             </div>
             -->
         </div>
-        <h1>Our Services</h1>
+        
+        <main class="services-page">
+            <h1>Our Services</h1>
+
             <div id="filter-container">
-            <label for="category">Select Category:</label>
-            <select id="category">
-                <option value="All">All</option>
-                <option value="Cut">Haircut</option>
-                <option value="Curly">Curly Hair</option>
-                <option value="Color">Coloring</option>
-                <option value="Treatment">Treatments</option>
-            </select>
+                <label for="category">Select Category:</label>
+                <select id="category">
+                    <option value="All">All</option>
+                    <option value="Cut">Haircut</option>
+                    <option value="Curly">Curly Hair</option>
+                    <option value="Color">Coloring</option>
+                    <option value="Treatment">Treatments</option>
+                </select>
             </div>
-        <main>
+
             <div id="service-container">
                 <% services.forEach(service => { %>
                     <div class="service-card">
