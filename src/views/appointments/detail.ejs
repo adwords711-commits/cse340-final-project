@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<main>
+    <h1 class="primary-heading">Appointment Details</h1>
+
+    <div class="Appointment-detail">
+        <h2>Appointment #<%= appointment.id %></h2>
+
+        <section>
+            <h3>Appointment Information</h3>
+            <p><strong>Date:</strong> <%= appointment.appointment_date %></p>
+        </section>
+        
+        <section>
+            <h3>Customer Information</h3>
+            <p><strong>Customer:</strong> <%= appointment.customer_name %></p>
+        </section>
+
+        <section>
+            <h3>Service Information</h3>
+            <p><strong>Stylist:</strong> <%= appointment.stylist_name %></p>
+            <p><strong>Service:</strong> <%= appointment.service_name %></p>
+            <p><strong>Price:</strong> $<%= appointment.price.toFixed(2) %></p>
+            <p><strong>Status:</strong> <%= appointment.status %></p>
+            <p><strong>Notes:</strong> <%= appointment.notes %></p>
+        </section>
+    </div>
+
+    <div class="'navigation">
+        <p><a href="/appointments">&lAarr;; Back to Appointments</a></p>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

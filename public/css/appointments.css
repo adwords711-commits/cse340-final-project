@@ -1,0 +1,21 @@
+
+/* Appointment detail styles using native CSS nesting */
+.appointment-detail {
+    margin: 2rem auto;
+    max-width: 800px;
+
+    h2 {
+        margin-bottom: 1rem;
+    }
+
+    section {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        border-bottom: 1px solid #ddd;
+
+        h3 {
+            margin-bottom: 0.75rem;
+        }
+
+    }
+}

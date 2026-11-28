@@ -27,8 +27,14 @@
             </div>
         <main>
             <div id="service-container">
-        
+                <% services.forEach(service => { %>
+                    <div class="service-card">
+                    <h3><a href="/services/<%= service.slug %>"><%= service.name %></a></h3>
+                    <p class="service-duration"><%= service.duration %></p>
+                    <p class="service-description"><%= service.description %></p>
             </div>
+        <% }); %>
+    </div>
         </main>
         
         <%- include('../partials/footer') %>

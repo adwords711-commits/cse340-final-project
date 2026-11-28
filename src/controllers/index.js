@@ -7,7 +7,7 @@ const homePage = (req, res) => {
 
 // Controller for the appointment page
 const appointmentPage = (req, res) => {
-    res.render('appointment', { title: 'Make an Appointment' });
+    res.render('appointments/form', { title: 'Make an Appointment' });
 };
 
 // Controller for testing error handling

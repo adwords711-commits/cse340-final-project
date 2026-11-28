@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { servicesPage, serviceDetailPage } from './services/services.js';
 import { homePage, appointmentPage, testErrorPage } from './index.js';
+import { appointmentsPage, appointmentDetailPage, processAppointment } from './appointments/appointment.js';
 
 // Create a new router instance
 const router = Router();
@@ -26,5 +27,11 @@ router.get('/services/:serviceSlug', serviceDetailPage);
 
 // Route to trigger a test error
 router.get('/test-error', testErrorPage);
+
+// Appointment routes
+router.get('/appointments', appointmentsPage);
+router.get('/appointments/:appointmentId', appointmentDetailPage);
+
+router.post('/appointments', processAppointment);
 
 export default router;

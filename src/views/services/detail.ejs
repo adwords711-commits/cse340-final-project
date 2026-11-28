@@ -3,7 +3,7 @@
 <main>
     <div class="service-header">
         <h1><%= service.name %></h1>
-        <p class="course-meta">
+        <p class="service-meta">
             <%= service.duration %> • <%= service.category.join(', ') %></p>
         <p class="service-description"><%= service.description %></p>
     </div>
@@ -16,31 +16,31 @@
 
     <div class="pricing">
         <div class="pricing-header">
-        <h2>Pricing Options</h2>
+            <h2>Pricing Options</h2>
 
-        <div class="sort-options">
-            <span>Sort by: </span>
+            <div class="sort-options">
+                <span>Sort by: </span>
 
-            <a href="/services/<%= service.id %>"
-                class="<%= currentSort === 'length' ? 'active' : '' %>">
-                Hair Length
-            </a>
+                <a href="/services/<%= service.slug %>"
+                    class="<%= currentSort === 'length' ? 'active' : '' %>">
+                    Hair Length
+                </a>
 
-            <a href="/services/<%= service.id %>?sort=price"
-                class="<%= currentSort === 'price' ? 'active' : '' %>">
-                Price
-            </a>
-        </div>
-    </div>
-
-    <div class="price-list">
-        <% sortedPrices.forEach(item => { %>
-            <div class="price-card">
-                <h3><%= item.length %> Hair</h3>
-                <p>$<%= item.price %></p>
+                <a href="/services/<%= service.slug %>?sort=price"
+                    class="<%= currentSort === 'price' ? 'active' : '' %>">
+                    Price
+                </a>
             </div>
-        <% }); %>
-    </div>
+        </div>
+
+        <div class="price-list">
+            <% sortedPrices.forEach(item => { %>
+                <div class="price-card">
+                    <h3><%= item.length %> Hair</h3>
+                    <p>Price: $<%= item.price.toFixed(2) %></p>
+                </div>
+            <% }); %>
+        </div>
     </div>
 
     <div class="navigation">
