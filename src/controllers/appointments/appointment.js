@@ -1,41 +1,52 @@
+import { Router } from 'express';
+import { body, validationResult } from 'express-validator';
+import { getStylists } from '../../models/users/user.js';
 import { 
         getAppointmentById,
         getAllAppointments,
         createAppointment
         } from '../../models/appointments/appointment.js';
 
-const appointmentsPage = (req, res) => {
-    const appointments = [
-        {
-            id: 1,
-            appointment_date: 'November 28, 2026',
-            stylist_name: 'Test Stylist',
-            service_name: 'Haircut',
-            status: 'Pending'
-        },
-        {
-            id: 2,
-            appointment_date: 'November 30, 2026',
-            stylist_name: 'Another Stylist',
-            service_name: 'Hair Coloring',
-            status: 'Confirmed'
-        }
-    ];
+const router = Router();
 
-    res.render('appointments/list', {
-        title: 'Appointments',
-        appointments: appointments
-    });
-};        
+const appointmentValidation = [
+    body('serviceId')
+        .isInt({min: 1})
+        .withMessage('Please select a valid service'),
+
+    body('length')
+        .trim()
+        .notEmpty()
+        .withMessage('Please select your hair length'),
+    
+    body('appointmentDate')
+        .notEmpty()
+        .withMessage('Please select an appointment date and time'),
+    
+    body('notes')
+        .optional()
+        .trim()
+];
+
+
 // Route handler for the appointments listing page
-//const appointmentsPage = async (req, res) => {
-//    const appointments = await getAllAppointments();
-//
-//    res.render('appointments/list', {
-//        title: 'Appointments',
-//        appointments: appointments
-//    });
-//};
+const appointmentsPage = async (req, res, next) => {
+
+    try {
+        // Attempt to execute this code
+        const appointments = await getAllAppointments();
+        const stylists = await getStylists();
+
+        res.render('appointments/list', {
+            title: 'Appointments',
+            appointments: appointments,
+            stylists: stylists
+        });
+    } catch (error) {
+        // If an error occurs, pass it to Express
+        next(error);
+    }
+};
 
 const appointmentDetailPage = (req, res) => {
     res.render('appointments/detail', {
@@ -73,6 +84,22 @@ const appointmentDetailPage = (req, res) => {
 
 // Route handler to process a new appointment
 const processAppointment = async (req, res, next) => {
+    // Checks for validation errors in the bumitted form
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {    
+        // Retrieves stylists to display in the appointment form
+        const stylists = await getStylists();
+
+        // Renders the apt form with validation errors and submitted data
+        return res.render('appointments/form', {
+            title: 'Make an Appointment',
+            errors: errors.array(),
+            FormData: req.body,
+            stylists: stylists
+        });
+    }
+
     // Gets the customer ID from the session
     const customerId = req.session.user.id;
 
@@ -98,8 +125,19 @@ const processAppointment = async (req, res, next) => {
         // Passes the error to the error handling middleware
         next(error);
     }
-    
+
 };
+
+// Appointment routes
+router.get('/', appointmentsPage);
+router.get('/:appointmentId', appointmentDetailPage);
+
+router.post('/', appointmentValidation, processAppointment);
+
+
+
+export default router;
+
 
 
 export { appointmentsPage, appointmentDetailPage, processAppointment };

@@ -135,12 +135,12 @@
     .contact-form-1 {
         grid-column: 1 / 11;
         grid-row: 3 / 4;
-        width: 35%;
+        width: 60%;
         margin: 0 auto;
         padding: 20px;
         background-color: var(--accent3-color);
         border-radius: 20px;
-        color: var(--w);
+        color: var(--white-color);
         display: flex;
         flex-direction: column;
         gap: 8px;

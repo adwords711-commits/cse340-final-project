@@ -9,19 +9,9 @@ const summary       = document.getElementById("booking-summary");
 const form          = document.getElementById("booking-form");
 const feedback      = document.getElementById("booking-feedback");
 
-let services = [];
 
 // ── Load the same service list the Services page uses, then fill the form ──
 async function init() {
-  const res = await fetch("./data/services.json");
-  services = await res.json();
-
-  services.forEach(s => {
-    const opt = document.createElement("option");
-    opt.value = s.name;
-    opt.textContent = s.name;
-    serviceSelect.appendChild(opt);
-  });
 
   // Fresh click from Services (URL) wins; saved draft is the fallback
   const draft = loadDraft();
@@ -38,13 +28,14 @@ async function init() {
 
 // ── Price is looked up live from the data whenever a choice changes ──
 function updateSummary() {
-  const s = services.find(s => s.name === serviceSelect.value);
-  const price = s ? (s.price[lengthSelect.value] || 0) : 0;
+  const selectedOption = serviceSelect.selectedOptions[0];
+  const price = selectedOption ? selectedOption.dataset[lengthSelect.value] : 0;
+  
   priceInput.value = price || "";
 
   if (serviceSelect.value && lengthSelect.value) {
     summary.textContent =
-      `You're booking: ${serviceSelect.value} — ${lengthSelect.value} hair — $${price}`;
+      `You're booking: ${selectedOption.textContent.trim()} — ${lengthSelect.value} hair — $${price}`;
   } else {
     summary.textContent = "Choose a service and hair length to see the price.";
   }
@@ -79,6 +70,7 @@ flatpickr("#appt-date", {
   disable: [ d => d.getDay() === 0 ]   // grey out Sundays
 });
 
+/*
 // ── Submit ──
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -89,5 +81,6 @@ form.addEventListener("submit", (e) => {
   form.reset();
   updateSummary();
 });
+*/
 
 init();

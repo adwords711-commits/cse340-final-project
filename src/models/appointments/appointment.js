@@ -12,7 +12,7 @@ import db from '../db.js';
  */
 
 const getAppointmentsByDate = async (date) => {
-    const query = `The 
+    const query = ` 
         SELECT a.*
         FROM appointments a
         WHERE a.appointment_date::DATE = $1

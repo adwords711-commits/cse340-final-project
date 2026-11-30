@@ -1,19 +1,50 @@
 <%- include('../partials/header') %>
 <script type="module" src="/js/booking.js"></script>
 
-        <h1 class="primary-heading">Book an Appointment</h1>
+        
 
         <main>
+            <h1 class="primary-heading">Book an Appointment</h1>
+
             <section class="contact-form-1">
                 <h2 class="primary-heading">Your Appointment</h2>
                 <p id="booking-summary"></p>
                 <div id="booking-feedback"></div>
 
-                <form id="booking-form" action="/appointments" method="POST">
+                <% if (errors) { %>
+                    <ul class="errors">
+                        <% errors.forEach(error => { %>
+                            <li><%= error.msg %></li>
+                        <% }); %>
+                    </ul>
+                <% } %>
+
+                <form id="booking-form" action="/appointments" method="POST" novalidate>
                     <p>
                         <label for="svc">Service:</label>
                         <select id="svc" name="serviceId" required>
                             <option value="">--Choose a service--</option>
+                            <% services.forEach(service => { %>
+                                <option value="<%= service.id %>"
+                                    <data-short="<%= service.price.short %>"
+                                    <data-mid="<%= service.price.mid %>"
+                                    <data-long="<%= service.price.long %>">
+                                    <%= service.name %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="stylist">Choose a Stylist:</label>
+                        <select id="stylist" name="stylistId" required>
+                            <option value=""=>Choose a stylist</option>
+                            <% stylists.forEach(stylist => { %>
+                                <option value="<%= stylist.id %>">
+                                    <% formData && formData.stylistId == stylist.id ? 'selected' : '' %>>
+                                    <%= stylist.first_name %>
+                                </option>
+                            <% }); %>
                         </select>
                     </p>
                     <p>
@@ -34,11 +65,11 @@
                         <label for="appt-date">Date &amp; time:</label>
                         <input type="text" id="appt-date" name="appointmentDate" placeholder="Pick a date and time" required>
 
-                    <p>
+                    /<p>
                         <label for="notes">Additional notes:</label>
                         <textarea id="notes" name="notes" rows="4" placeholder="Let us know if you have any special requests."></textarea>
                     </p>
-                    </p>
+                
                     <p class="button-1">
                         <button class="btn" type="submit">Request Booking</button>
                     </p>

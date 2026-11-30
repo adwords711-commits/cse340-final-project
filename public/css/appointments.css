@@ -99,6 +99,15 @@ main > p {
     margin: 1rem;
 }
 
+/* Styles appointment form labels */
+.contact-form-1 label {
+    color: var(--primary-color)
+}
+.errors {
+    color: #000000;
+    font-size: small;
+    margin: 1rem;
+}
 
 /* Appointments detail page CSS style */
 

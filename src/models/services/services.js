@@ -23,7 +23,7 @@ const getAllServices = async () => {
     result.rows.forEach(row => {
         if (!services[row.id]) {
             services[row.id] = {
-                id: row.slug,
+                id: row.id,
                 name: row.name,
                 category: [row.category],
                 description: row.description,
