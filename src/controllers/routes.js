@@ -31,4 +31,10 @@ router.get('/test-error', testErrorPage);
 // Appointment routes
 router.use('/appointments', appointmentRoutes);
 
+// Add registration-specific styles to all registration routes
+router.use('/register', (req, res, next) => {
+    res.addStyle('<link rel="stylesheet" href="/css/registration.css">');
+    next();
+});
+
 export default router;

@@ -39,6 +39,10 @@
                 <div class="price-card">
                     <h3><%= item.length %> Hair</h3>
                     <p>Price: $<%= item.price.toFixed(2) %></p>
+
+                    <a href="/appointment?service=<%= service.id %>&length=<%= item.length %>">
+                        Choose
+                    </a>
                 </div>
             <% }); %>
         </div>

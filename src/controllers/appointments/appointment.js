@@ -48,38 +48,24 @@ const appointmentsPage = async (req, res, next) => {
     }
 };
 
-const appointmentDetailPage = (req, res) => {
-    res.render('appointments/detail', {
-        title: 'Appointment Details',
-        appointment: {
-            id: 1,
-            appointment_date: 'November 28, 2026',
-            customer_name: 'Test Customer',
-            stylist_name: 'Test Stylist',
-            service_name: 'Haircut',
-            price: 95.00,
-            status: 'Pending',
-            notes: 'Test appointment notes.'
-        }
-    });
-};
+
 // Route handler for individual appointment detail pages
-//const appointmentDetailPage = async (req, res, next) => {
-  //  const appointmentId = req.params.appointmentId;
-    //const appointment = await getAppointmentById(appointmentId);
+const appointmentDetailPage = async (req, res, next) => {
+    const appointmentId = req.params.appointmentId;
+    const appointment = await getAppointmentById(appointmentId);
 
     // If appointment doesn't exist, create 404 error
-    //if (!appointment) {
-        //const err = new Error(`Appointment ${appointmentId} not found`);
-        //err.status = 404;
-        //return next(err);
-    //}
+    if (!appointment) {
+        const err = new Error(`Appointment ${appointmentId} not found`);
+        err.status = 404;
+        return next(err);
+    }
 
-    //res.render('appointments/detail', {
-      //  title: 'Appointment Details',
-       // appointment: appointment
-    //});
-//};
+    res.render('appointments/detail', {
+        title: 'Appointment Details',
+        appointment: appointment
+    });
+};
 
 
 // Route handler to process a new appointment

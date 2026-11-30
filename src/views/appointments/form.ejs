@@ -26,9 +26,9 @@
                             <option value="">--Choose a service--</option>
                             <% services.forEach(service => { %>
                                 <option value="<%= service.id %>"
-                                    <data-short="<%= service.price.short %>"
-                                    <data-mid="<%= service.price.mid %>"
-                                    <data-long="<%= service.price.long %>">
+                                    data-short="<%= service.price.short %>"
+                                    data-mid="<%= service.price.mid %>"
+                                    data-long="<%= service.price.long %>">
                                     <%= service.name %>
                                 </option>
                             <% }); %>

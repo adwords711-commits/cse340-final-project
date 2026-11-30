@@ -71,7 +71,8 @@ const getPricesByService = async (identifier, identifierType = 'slug') => {
 
     // Creates one service object from the database rows
     const service = {
-        id: result.rows[0].slug,
+        id: result.rows[0].id,
+        slug: result.rows[0].slug,
         name: result.rows[0].name,
         category: [result.rows[0].category],
         description: result.rows[0].description,
