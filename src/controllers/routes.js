@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { servicesPage, serviceDetailPage } from './services/services.js';
 import { homePage, appointmentPage, testErrorPage } from './index.js';
 import appointmentRoutes from './appointments/appointment.js'
+import registrationRoutes from './forms/registration.js';
 
 // Create a new router instance
 const router = Router();
@@ -31,10 +32,8 @@ router.get('/test-error', testErrorPage);
 // Appointment routes
 router.use('/appointments', appointmentRoutes);
 
-// Add registration-specific styles to all registration routes
-router.use('/register', (req, res, next) => {
-    res.addStyle('<link rel="stylesheet" href="/css/registration.css">');
-    next();
-});
+// Registration routes
+router.use('/register', registrationRoutes);
+
 
 export default router;
