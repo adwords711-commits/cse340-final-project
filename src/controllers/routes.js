@@ -1,8 +1,11 @@
-import { Router } from 'express';
 import { servicesPage, serviceDetailPage } from './services/services.js';
 import { homePage, appointmentPage, testErrorPage } from './index.js';
 import appointmentRoutes from './appointments/appointment.js'
 import registrationRoutes from './forms/registration.js';
+import loginRoutes from './forms/login.js';
+import { processLogout, showDashboard } from './forms/login.js';
+import { requireLogin } from '../middleware/auth.js';
+import { Router } from 'express';
 
 // Create a new router instance
 const router = Router();
@@ -15,6 +18,12 @@ router.use((req, res, next) => {
     res.addScript('<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>');
     res.addScript('<script type="module" src="/js/main.js"></script>');
     
+    next();
+});
+
+// Add login-specific styles to all login routes
+router.use('/login', (req, res, next) => {
+    res.addStyle('<link rel="stylesheet" href="/css/login.css">');
     next();
 });
 
@@ -35,5 +44,11 @@ router.use('/appointments', appointmentRoutes);
 // Registration routes
 router.use('/register', registrationRoutes);
 
+// Login routes (form and submission)
+router.use('/login', loginRoutes);
+
+// Authentication-related routes at root level
+router.get('/logout', processLogout);
+router.get('/dashboard', requireLogin, showDashboard);
 
 export default router;
