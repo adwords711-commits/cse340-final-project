@@ -14,9 +14,9 @@ const findUserByEmail = async (email) => {
             users.first_name,
             users.last_name, 
             users.email, 
-            users.password, 
+            users.password_hash, 
             users.created_at,
-            roles.role_name AS "roleName"
+            roles.name AS "roleName"
         FROM users
         INNER JOIN roles ON users.role_id = roles.id
         WHERE LOWER(users.email) = LOWER($1)

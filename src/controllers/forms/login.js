@@ -64,7 +64,7 @@ const processLogin = async (req, res) => {
             return res.redirect('/login');
         }
         // TODO: Verify password using verifyPassword(password, user.password)
-        const isValid = await verifyPassword(password, user.password);
+        const isValid = await verifyPassword(password, user.password_hash);
         // TODO: If password incorrect, log "Invalid password" and redirect to /login
         if (!isValid) {
             console.log('Invalid password');
@@ -76,7 +76,7 @@ const processLogin = async (req, res) => {
         const fullName = `${user.first_name} ${user.last_name}`;
 
         // SECURITY: Remove password from user object before storing in session
-        delete user.password;
+        delete user.password_hash;
         
         // TODO: Store user in session: req.session.user = user
         const sessionUser = {
@@ -152,14 +152,14 @@ const showDashboard = (req, res) => {
     const user = req.session.user;
     const sessionData = req.session;
 
-    // Security check! Ensure user and sessionData do not contain password field
-    if (user && user.password) {
-        console.error('Security error: password found in user object');
-        delete user.password;
+    // Security check! Ensure user and sessionData do not contain password_hash field
+    if (user && user.password_hash) {
+        console.error('Security error: password hash found in user object');
+        delete user.password_hash;
     }
-    if (sessionData.user && sessionData.user.password) {
-        console.error('Security error: password found in sessionData.user');
-        delete sessionData.user.password;
+    if (sessionData.user && sessionData.user.password_hash) {
+        console.error('Security error: password hash found in sessionData.user');
+        delete sessionData.user.password_hash;
     }
 
     // TODO: Render the dashboard view (dashboard)
