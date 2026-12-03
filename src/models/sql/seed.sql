@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     user_id INTEGER,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL,
-    subject VARCHAR(200),
+    subject VARCHAR(255),
     message TEXT NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'new',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
