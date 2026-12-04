@@ -6,6 +6,7 @@ import loginRoutes from './forms/login.js';
 import { processLogout, showDashboard } from './forms/login.js';
 import { requireLogin } from '../middleware/auth.js';
 import { Router } from 'express';
+import contactRoutes from './forms/contact.js'
 
 // Create a new router instance
 const router = Router();
@@ -46,6 +47,7 @@ router.use('/register', registrationRoutes);
 
 // Login routes (form and submission)
 router.use('/login', loginRoutes);
+router.use('/contact', contactRoutes);
 
 // Authentication-related routes at root level
 router.get('/logout', processLogout);
