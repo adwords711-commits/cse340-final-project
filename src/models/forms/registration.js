@@ -67,4 +67,64 @@ const getAllUsers = async () => {
     return result.rows;
 };
 
-export { emailExists, saveUser, getAllUsers };
+/**
+ * Retrieve a single user by ID with role information
+ */
+const getUserById = async (id) => {
+    const query = `
+        SELECT 
+            users.id,
+            users.first_name,
+            users.last_name,
+            users.email,
+            users.created_at,
+            roles.name AS "roleName"
+        FROM users
+        INNER JOIN roles ON users.role_id = roles.id
+        WHERE users.id = $1
+    `;
+    const result = await db.query(query, [id]);
+    return result.rows[0] || null;
+};
+
+/**
+ * Update a user's name and email
+ *
+ * @param {number} id The user's ID
+ * @param {string} firstName The user's first name
+ * @param {string} lastName The user's last name
+ * @param {string} email The user's email address
+ * @returns {Promise<Object|null>} The updates user or null if not found
+ */
+const updateUser = async (id, first_name, last_name, email) => {
+    const query = `
+        UPDATE users 
+        SET first_name = $1, last_name = $2, email = $3, updated_at = CURRENT_TIMESTAMP
+        WHERE id = $4
+        RETURNING id, first_name, last_name, email, updated_at
+    `;
+    const result = await db.query(query, [first_name, last_name, email, id]);
+    return result.rows[0] || null;
+};
+
+/**
+ * Delete a user account
+ * 
+ * @param {number} id The user's ID
+ * @returns {Promise<boolean>} True if the user was deleted, false otherwise
+*/
+
+const deleteUser = async (id) => {
+    const query = 'DELETE FROM users WHERE id = $1';
+    const result = await db.query(query, [id]);
+    return result.rowCount > 0;
+};
+
+export { 
+    emailExists, 
+    saveUser, 
+    getAllUsers, 
+    getUserById, 
+    updateUser, 
+    deleteUser 
+};

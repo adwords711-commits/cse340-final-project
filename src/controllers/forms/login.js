@@ -83,6 +83,7 @@ const processLogin = async (req, res) => {
             id: user.id,
             name: fullName,
             email: user.email,
+            roleName: user.roleName,
             created_at: user.created_at
         };
         req.session.user = sessionUser;
