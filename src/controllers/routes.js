@@ -30,7 +30,7 @@ router.use('/login', (req, res, next) => {
 
 // Home and basic pages
 router.get('/', homePage);
-router.get('/appointment', appointmentPage);
+router.get('/appointment', requireLogin, appointmentPage);
 
 // Course services routes
 router.get('/services', servicesPage);
@@ -40,7 +40,7 @@ router.get('/services/:serviceSlug', serviceDetailPage);
 router.get('/test-error', testErrorPage);
 
 // Appointment routes
-router.use('/appointments', appointmentRoutes);
+router.use('/appointments', requireLogin, appointmentRoutes);
 
 // Registration routes
 router.use('/register', registrationRoutes);

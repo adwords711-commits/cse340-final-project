@@ -90,13 +90,14 @@ const processAppointment = async (req, res, next) => {
     const customerId = req.session.user.id;
 
     // Extracts appointment data from the submitted form
-    const { stylistId, serviceId, appointmentDate, notes } = req.body;
+    const { stylistId, serviceId, length, appointmentDate, notes } = req.body;
 
     // Organizes appointment data for the model
     const appointmentData = {
         customerId,
         stylistId,
         serviceId,
+        hairLength: length,
         appointmentDate,
         notes
     };

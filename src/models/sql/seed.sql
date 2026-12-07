@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS appointments (
     customer_id INTEGER NOT NULL,
     stylist_id INTEGER,
     service_id INTEGER NOT NULL,
+    hair_length VARCHAR(20) NOT NULL,
     appointment_date TIMESTAMP NOT NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'pending',
     notes TEXT,

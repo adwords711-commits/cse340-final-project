@@ -14,12 +14,12 @@
         
         <section>
             <h3>Customer Information</h3>
-            <p><strong>Customer:</strong> <%= appointment.customer_name %></p>
+            <p><strong>Customer:</strong> <%= appointment.customer_first_name %> <%= appointment.customer_last_name %></p>
         </section>
 
         <section>
             <h3>Service Information</h3>
-            <p><strong>Stylist:</strong> <%= appointment.stylist_name %></p>
+            <p><strong>Stylist:</strong> <%= appointment.stylist_first_name %></p>
             <p><strong>Service:</strong> <%= appointment.service_name %></p>
             <p><strong>Price:</strong> $<%= appointment.price.toFixed(2) %></p>
             <p><strong>Status:</strong> <%= appointment.status %></p>

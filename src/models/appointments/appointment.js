@@ -55,14 +55,33 @@ const getAppointmentsByStylist = async (stylistId) => {
 
 const getAppointmentById = async (appointmentId) => {
     const query = `
-        SELECT a.*
+        SELECT 
+            a.*,
+            c.first_name AS customer_first_name,
+            c.last_name AS customer_last_name,
+            st.first_name AS stylist_first_name,
+            s.name AS service_name,
+            sp.price
         FROM appointments a
+        JOIN users c 
+            ON a.customer_id = c.id
+        LEFT JOIN users st
+            ON a.stylist_id = st.id
+        JOIN services s 
+            ON a.service_id = s.id
+        JOIN service_prices sp
+            ON a.service_id = sp.service_id
+            AND a.hair_length = sp.hair_length
         WHERE a.id = $1
     `;
     // Executes the database query using the appointment ID
     const result = await db.query(query, [appointmentId]);
 
     // Returns the appointment if fould, otherwise returns null
+    if (!result.rows[0]) {
+        return null;
+    }
+    result.rows[0].price = Number(result.rows[0].price);
     return result.rows[0] || null;
 };
 
@@ -93,11 +112,11 @@ const getAllAppointments = async () => {
 
 const createAppointment = async (appointmentData) => {
 
-    const { customerId, stylistId, serviceId, appointmentDate, notes } = appointmentData;
+    const { customerId, stylistId, serviceId, hairLength, appointmentDate, notes } = appointmentData;
 
     const query = `
-        INSERT INTO appointments (customer_id, stylist_id, service_id, appointment_date, notes )
-        VALUES ($1, $2, $3, $4, $5)
+        INSERT INTO appointments (customer_id, stylist_id, service_id, hair_length, appointment_date, notes )
+        VALUES ($1, $2, $3, $4, $5, $6)
         RETURNING *
     `;
 
@@ -106,6 +125,7 @@ const createAppointment = async (appointmentData) => {
         customerId,
         stylistId,
         serviceId,
+        hairLength,
         appointmentDate,
         notes
     ]);
