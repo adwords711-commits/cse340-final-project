@@ -87,10 +87,14 @@ const processLogin = async (req, res) => {
             created_at: user.created_at
         };
         req.session.user = sessionUser;
+        console.log('Logged-in user:', req.session.user);
 
         req.flash('success', `Welcome back, ${fullName}!`);
         // TODO: Redirect to /dashboard
-        return res.redirect('/dashboard');
+        const returnTo = req.session.returnTo || '/dashboard';
+        delete req.session.returnTo
+
+        return res.redirect(returnTo);
 
     } catch (error) {
         // Model functions do not catch errors, so handle them here

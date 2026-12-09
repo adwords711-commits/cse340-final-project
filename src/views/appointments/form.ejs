@@ -19,7 +19,7 @@
                     </ul>
                 <% } %>
 
-                <form id="booking-form" action="/appointments" method="POST" novalidate>
+                <form id="booking-form" action="/appointments" method="POST">
                     <p>
                         <label for="svc">Service:</label>
                         <select id="svc" name="serviceId" required>
@@ -28,7 +28,8 @@
                                 <option value="<%= service.id %>"
                                     data-short="<%= service.price.short %>"
                                     data-mid="<%= service.price.mid %>"
-                                    data-long="<%= service.price.long %>">
+                                    data-long="<%= service.price.long %>"
+                                    <%= formData && formData.serviceId == service.id ? 'selected' : '' %>>
                                     <%= service.name %>
                                 </option>
                             <% }); %>
@@ -51,9 +52,9 @@
                         <label for="len">Hair length:</label>
                         <select id="len" name="length" required>
                             <option value="">--Choose--</option>
-                            <option value="short">Short Hair</option>
-                            <option value="mid">Mid Length</option>
-                            <option value="long">Long Hair</option>
+                            <option value="short" <%= formData && formData.length === 'short' ? 'selected' : '' %>>Short Hair</option>
+                            <option value="mid" <%= formData && formData.length === 'mid' ? 'selected' : '' %>>Mid Length</option>
+                            <option value="long" <%= formData && formData.length === 'long' ? 'selected' : '' %>>Long Hair</option>
                         </select>
                     </p>
                     <!-- price is looked up from the data and rides along on submit -->

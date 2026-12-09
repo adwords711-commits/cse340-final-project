@@ -10,16 +10,24 @@
         <% appointments.forEach(appointment => { %>
             <div class="appointment-card">
                 <h2>
-                    <a href="/appointments/<%= appointment.id %>">
-                        Appointment #<%= appointment.id %>
+                    Appointment #<%= appointment.id %>
                     </a>    
                 </h2>
                 <p><strong>Date:</strong> <%= appointment.appointment_date %></p>
-                <p><strong>Stylist:</strong> <%= appointment.stylist_name %></p>
+                <p><strong>Stylist:</strong> <%= appointment.stylist_first_name %></p>
                 <p><strong>Service:</strong> <%= appointment.service_name %></p>
                 <p><strong>Status:</strong> <%= appointment.status %></p>
-        
 
+                
+                <% if (canDelete) { %>
+                    <div class="user-actions">
+                        <a href="/appointments/<%= appointment.id %>">View Details</a>
+
+                        <form method="POST" action="/appointments/<%= appointment.id %>/delete" style="display: inline;">
+                            <button type="submit" onclick="return confirm('Are you sure you want to delete this appointment?')">Delete</button>
+                        </form>
+                    </div>
+                <% } %>
             </div>
         <% }); %>
         

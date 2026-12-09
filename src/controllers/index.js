@@ -11,6 +11,10 @@ const homePage = (req, res) => {
 // Controller for the appointment page
 const appointmentPage = async (req, res, next) => {
     try {
+        // Retrieves the selected serviec and hair length from the URL
+        const serviceId = req.query.service;
+        const length = req.query.length;
+
         // Retrieves stylists to display in the appointment form
         const stylists = await getStylists();
 
@@ -24,7 +28,10 @@ const appointmentPage = async (req, res, next) => {
             stylists: stylists,
             services: services,
             errors:[],
-            formData: {}
+            formData: {
+                serviceId,
+                length
+            }
         });
     } catch (error) {
         // If an error occurs, pass it to Express

@@ -46,6 +46,28 @@ const getAppointmentsByStylist = async (stylistId) => {
     // Returns the appointments for the specified stylist
     return result.rows;
 };
+
+/**
+ * Gets all appointments for a specific customer.
+ * @param {number} stylistId  - The customer's ID.
+ * @returns {Promise<Array>} Array of appointments.
+ */
+
+// Retrieves  appointments for a specific customer
+const getAppointmentsByCustomer = async (customerId) => {
+
+    const query = `
+        SELECT a.*
+        FROM appointments a
+        WHERE a.customer_id = $1
+        ORDER BY a.appointment_date
+    `;
+    // Executes the query using the customer ID as a parameter
+    const result = await db.query(query, [customerId]);
+
+    // Returns the appointments for the specified stylist
+    return result.rows;
+};
     
 /**
  * Gets an appointment by its ID.
@@ -93,8 +115,14 @@ const getAppointmentById = async (appointmentId) => {
 // Retrieves all appointments
 const getAllAppointments = async () => {
     const query = `
-        SELECT a.*
+        SELECT a.*,
+        st.first_name AS stylist_first_name,
+        s.name AS service_name
         FROM appointments a
+        LEFT JOIN users st
+            ON a.stylist_id = st.id
+        JOIN services s
+            ON a.service_id = s.id
         ORDER BY a.appointment_date
     `;
     // Executes the database query
@@ -134,9 +162,25 @@ const createAppointment = async (appointmentData) => {
     return result.rows[0];
 };
 
+/**
+ * Delete an apt by ID
+ * 
+ * @param {number} id The appointment ID
+ * @returns {Promise<boolean>} True if deleted, false otherwise
+*/
+
+const deleteAppointment = async (appointmentId) => {
+    const query = 'DELETE FROM appointments WHERE id = $1';
+    const result = await db.query(query, [appointmentId]);
+
+    return result.rowCount > 0;
+};
+
 export { getAppointmentsByDate,
         getAppointmentsByStylist,
+        getAppointmentsByCustomer,
         getAppointmentById,
         getAllAppointments,
-        createAppointment
+        createAppointment,
+        deleteAppointment
  };

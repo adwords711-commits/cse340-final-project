@@ -10,6 +10,9 @@ const requireLogin = (req, res, next) => {
         res.locals.isLoggedIn = true;
         next();
     } else {
+        // Save the requested URL for after authentication
+        req.session.returnTo = req.originalUrl;
+        
         // User is not authenticated - redirect to login
         res.redirect('/login');
     }

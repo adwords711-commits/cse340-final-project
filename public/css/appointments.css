@@ -83,15 +83,11 @@
                 color: var(--primary-color);
             }
         }
-        a {
+        .appointment-details-link {
             color: var(--primary-color);
             font-weight: bold;
             font-size: 1.1rem;
-            text-decoration: none;
-
-            &:hover {
-                text-decoration: underline;
-            }
+            text-decoration: underline;
         }
     }
 }

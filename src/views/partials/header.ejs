@@ -26,9 +26,15 @@
             <!-- Only visible when logged in -->
             <% if (isLoggedIn) { %>
                 <a href="/dashboard">Dashboard</a>
-                <a href="/register/list">All Users</a>
+                <a href="/appointments">My Appointments</a>
+                
+                <% if (roleName === 'Owner') { %>
+                    <a href="/register/list">All Users</a>
+                <% } %>
+
                 <a href="/logout">Logout</a>
                 <% } %>
+
             <!-- Only visible when NOT logged in -->
             <% if (!isLoggedIn) { %>
                 <a href="/login">Login</a>
