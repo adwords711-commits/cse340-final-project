@@ -14,8 +14,8 @@ import db from '../db.js';
 const getStylists = async () => {
     const query = `
         SELECT u.id, u.first_name, u.last_name
-        FROM users u
-        JOIN roles r ON u.role_id = r.id
+        FROM final_project.users u
+        JOIN final_project.roles r ON u.role_id = r.id
         WHERE r.code = $1
         ORDER BY u.first_name
     `;

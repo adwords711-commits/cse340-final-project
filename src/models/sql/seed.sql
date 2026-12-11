@@ -1,12 +1,15 @@
 -- Database seed file for hair salon
 -- This file creates tables and inserts all initial data
 
+
 BEGIN;
+
+CREATE SCHEMA IF NOT EXISTS final_project;
 
 -- Tables are created only if they do not already exist
 
 -- Create roles table
-CREATE TABLE IF NOT EXISTS roles (
+CREATE TABLE IF NOT EXISTS final_project.roles (
     id INTEGER PRIMARY KEY,
     code VARCHAR(20) UNIQUE NOT NULL,
     name VARCHAR(200) UNIQUE NOT NULL,
@@ -15,7 +18,7 @@ CREATE TABLE IF NOT EXISTS roles (
 );
 
 -- Create services table
-CREATE TABLE IF NOT EXISTS services (
+CREATE TABLE IF NOT EXISTS final_project.services (
     id SERIAL PRIMARY KEY,
     service_code VARCHAR(20) UNIQUE NOT NULL,
     name VARCHAR(200) NOT NULL,
@@ -29,19 +32,19 @@ CREATE TABLE IF NOT EXISTS services (
 );
 
 -- Create service_prices table
-CREATE TABLE IF NOT EXISTS service_prices (
+CREATE TABLE IF NOT EXISTS final_project.service_prices (
     id SERIAL PRIMARY KEY,
     service_id INTEGER NOT NULL,
     hair_length VARCHAR(20) NOT NULL,
     price NUMERIC(10, 2) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (service_id) REFERENCES services(id),
+    FOREIGN KEY (service_id) REFERENCES final_project.services(id),
     UNIQUE (service_id, hair_length)
 );
 
 -- Create users table
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE IF NOT EXISTS final_project.users (
     id SERIAL PRIMARY KEY,
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
@@ -53,11 +56,11 @@ CREATE TABLE IF NOT EXISTS users (
     slug VARCHAR(200) UNIQUE NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (role_id) REFERENCES roles(id)
+    FOREIGN KEY (role_id) REFERENCES final_project.roles(id)
 );
 
 -- Create appointments table
-CREATE TABLE IF NOT EXISTS appointments (
+CREATE TABLE IF NOT EXISTS final_project.appointments (
     id SERIAL PRIMARY KEY,
     customer_id INTEGER NOT NULL,
     stylist_id INTEGER,
@@ -68,25 +71,25 @@ CREATE TABLE IF NOT EXISTS appointments (
     notes TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (customer_id) REFERENCES users(id),
-    FOREIGN KEY (stylist_id) REFERENCES users(id),
-    FOREIGN KEY (service_id) REFERENCES services(id)
+    FOREIGN KEY (customer_id) REFERENCES final_project.users(id),
+    FOREIGN KEY (stylist_id) REFERENCES final_project.users(id),
+    FOREIGN KEY (service_id) REFERENCES final_project.services(id)
 );
 
 -- Create appointment_history table
-CREATE TABLE IF NOT EXISTS appointment_history (
+CREATE TABLE IF NOT EXISTS final_project.appointment_history (
     id SERIAL PRIMARY KEY,
     appointment_id INTEGER NOT NULL,
     updated_by INTEGER NOT NULL,
     status VARCHAR(30) NOT NULL,
     notes TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (appointment_id) REFERENCES appointments(id),
-    FOREIGN KEY (updated_by) REFERENCES users(id)
+    FOREIGN KEY (appointment_id) REFERENCES final_project.appointments(id),
+    FOREIGN KEY (updated_by) REFERENCES final_project.users(id)
 );
 
 -- Create reviews table
-CREATE TABLE IF NOT EXISTS reviews (
+CREATE TABLE IF NOT EXISTS final_project.reviews (
     id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL,
     service_id INTEGER NOT NULL,
@@ -94,12 +97,12 @@ CREATE TABLE IF NOT EXISTS reviews (
     review_text TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (service_id) REFERENCES services(id)
+    FOREIGN KEY (user_id) REFERENCES final_project.users(id),
+    FOREIGN KEY (service_id) REFERENCES final_project.services(id)
 );
 
     -- Create contact_messages table
-CREATE TABLE IF NOT EXISTS contact_messages (
+CREATE TABLE IF NOT EXISTS final_project.contact_messages (
     id SERIAL PRIMARY KEY,
     user_id INTEGER,
     name VARCHAR(100) NOT NULL,
@@ -109,18 +112,18 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     status VARCHAR(20) NOT NULL DEFAULT 'new',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id)
+    FOREIGN KEY (user_id) REFERENCES final_project.users(id)
 );
 
 -- Insert roles
-INSERT INTO roles (id, code, name) VALUES
+INSERT INTO final_project.roles (id, code, name) VALUES
     (1, 'owner', 'Owner'),
     (2, 'stylist', 'Stylist'),
     (3, 'customer', 'Customer')
 ON CONFLICT (id) DO NOTHING;
 
 -- Insert services
-INSERT INTO services (service_code, name, description, category, duration, image, slug) VALUES
+INSERT INTO final_project.services (service_code, name, description, category, duration, image, slug) VALUES
     ('WOM-CUT', 'Women''s Haircut', 'Women''s haircut tailored to your style.', 'Cut', 45, './images/womens-layered-haircut-style.jpg', 'womens-haircut'),
     ('WOM-CURL', 'Women''s Curly Hair', 'Designed for curly and natural curly hair.', 'Curly', 120, './images/womens-natural-curly-hair-styling.jpg', 'womens-curly-hair'),
     ('MEN-CUT', 'Men''s Haircut', 'Clean and modern men''s haircut.', 'Cut', 30, './images/mens-modern-professional-haircut.jpg', 'mens-haircut'),
@@ -131,7 +134,7 @@ INSERT INTO services (service_code, name, description, category, duration, image
 ON CONFLICT (service_code) DO NOTHING;
 
 -- Insert service prices
-INSERT INTO service_prices (service_id, hair_length, price) VALUES
+INSERT INTO final_project.service_prices (service_id, hair_length, price) VALUES
     -- Women's Haircut
     (1, 'short', 45.00),
     (1, 'mid', 60.00),

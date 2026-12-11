@@ -16,7 +16,7 @@ const createContactMessage = async (contactData) => {
     const { userId, name, email, subject, message } = contactData;
 
     const query = ` 
-        INSERT INTO contact_messages (user_id, name, email, subject, message)
+        INSERT INTO final_project.contact_messages (user_id, name, email, subject, message)
         VALUES ($1, $2, $3, $4, $5)
         RETURNING *
     `;

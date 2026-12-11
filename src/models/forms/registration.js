@@ -8,7 +8,7 @@ import db from '../db.js';
  */
 const emailExists = async (email) => {
     const query = `
-        SELECT EXISTS(SELECT 1 FROM users WHERE email = $1) as exists
+        SELECT EXISTS(SELECT 1 FROM final_project.users WHERE email = $1) as exists
     `;
     const result = await db.query(query, [email]);
     return result.rows[0].exists;
@@ -22,7 +22,7 @@ const emailExists = async (email) => {
  */
 const saveUser = async (registrationData) => {
     const query = `
-        INSERT INTO users (
+        INSERT INTO final_project.users (
             first_name,
             last_name,
             phone,
@@ -34,7 +34,7 @@ const saveUser = async (registrationData) => {
         )
         VALUES (
             $1, $2, $3, $4, $5,
-            (SELECT id FROM roles WHERE code = 'customer'),
+            (SELECT id FROM final_project.roles WHERE code = 'customer'),
             $6, $7
         )
 
@@ -60,7 +60,7 @@ const saveUser = async (registrationData) => {
 const getAllUsers = async () => {
     const query = `
         SELECT id, first_name, last_name, email, created_at
-        FROM users
+        FROM final_project.users
         ORDER BY created_at DESC
     `;
     const result = await db.query(query);
@@ -79,8 +79,8 @@ const getUserById = async (id) => {
             users.email,
             users.created_at,
             roles.name AS "roleName"
-        FROM users
-        INNER JOIN roles ON users.role_id = roles.id
+        FROM final_project.users
+        INNER JOIN final_project.roles ON users.role_id = roles.id
         WHERE users.id = $1
     `;
     const result = await db.query(query, [id]);
@@ -98,7 +98,7 @@ const getUserById = async (id) => {
  */
 const updateUser = async (id, first_name, last_name, email) => {
     const query = `
-        UPDATE users 
+        UPDATE final_project.users 
         SET first_name = $1, last_name = $2, email = $3, updated_at = CURRENT_TIMESTAMP
         WHERE id = $4
         RETURNING id, first_name, last_name, email, updated_at
@@ -115,7 +115,7 @@ const updateUser = async (id, first_name, last_name, email) => {
 */
 
 const deleteUser = async (id) => {
-    const query = 'DELETE FROM users WHERE id = $1';
+    const query = 'DELETE FROM final_project.users WHERE id = $1';
     const result = await db.query(query, [id]);
     return result.rowCount > 0;
 };

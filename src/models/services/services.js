@@ -10,8 +10,8 @@ import db from '../db.js';
 const getAllServices = async () => {
     const query = `
         SELECT s.*, sp.hair_length, sp.price
-        FROM services s
-        JOIN service_prices sp ON s.id = sp.service_id
+        FROM final_project.services s
+        JOIN final_project.service_prices sp ON s.id = sp.service_id
         ORDER BY s.id, sp.id
     `;
     // Executes the database query
@@ -58,8 +58,8 @@ const getPricesByService = async (identifier, identifierType = 'slug') => {
      */
     const query = `
         SELECT s.*, sp.hair_length, sp.price
-        FROM services s
-        JOIN service_prices sp ON s.id = sp.service_id
+        FROM final_project.services s
+        JOIN final_project.service_prices sp ON s.id = sp.service_id
         WHERE ${whereClause}
         ORDER BY sp.id
     `;

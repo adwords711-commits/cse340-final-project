@@ -1,6 +1,7 @@
 import { getAllServices } from "../models/services/services.js";
 import { getStylists } from "../models/users/user.js";
 
+
 // Route handlers for static pages
 
 // Controller for the home page

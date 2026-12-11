@@ -28,6 +28,9 @@ const app = express();
 // Initialize PostgreSQL session store
 const pgSession = connectPgSimple(session);
 
+// Trust Render's proxy when using https
+app.set('trust proxy', 1);
+
 // Configure session middleware
 app.use(session({
     store: new pgSession({

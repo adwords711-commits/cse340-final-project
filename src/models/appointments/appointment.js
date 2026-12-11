@@ -14,7 +14,7 @@ import db from '../db.js';
 const getAppointmentsByDate = async (date) => {
     const query = ` 
         SELECT a.*
-        FROM appointments a
+        FROM final_project.appointments a
         WHERE a.appointment_date::DATE = $1
         ORDER BY a.appointment_date
     `;
@@ -36,7 +36,7 @@ const getAppointmentsByStylist = async (stylistId) => {
 
     const query = `
         SELECT a.*
-        FROM appointments a
+        FROM final_project.appointments a
         WHERE a.stylist_id = $1
         ORDER BY a.appointment_date
     `;
@@ -49,7 +49,7 @@ const getAppointmentsByStylist = async (stylistId) => {
 
 /**
  * Gets all appointments for a specific customer.
- * @param {number} stylistId  - The customer's ID.
+ * @param {number} customerId  - The customer's ID.
  * @returns {Promise<Array>} Array of appointments.
  */
 
@@ -58,7 +58,7 @@ const getAppointmentsByCustomer = async (customerId) => {
 
     const query = `
         SELECT a.*
-        FROM appointments a
+        FROM final_project.appointments a
         WHERE a.customer_id = $1
         ORDER BY a.appointment_date
     `;
@@ -84,14 +84,14 @@ const getAppointmentById = async (appointmentId) => {
             st.first_name AS stylist_first_name,
             s.name AS service_name,
             sp.price
-        FROM appointments a
-        JOIN users c 
+        FROM final_project.appointments a
+        JOIN final_project.users c 
             ON a.customer_id = c.id
-        LEFT JOIN users st
+        LEFT JOIN final_project.users st
             ON a.stylist_id = st.id
-        JOIN services s 
+        JOIN final_project.services s 
             ON a.service_id = s.id
-        JOIN service_prices sp
+        JOIN final_project.service_prices sp
             ON a.service_id = sp.service_id
             AND a.hair_length = sp.hair_length
         WHERE a.id = $1
@@ -118,10 +118,10 @@ const getAllAppointments = async () => {
         SELECT a.*,
         st.first_name AS stylist_first_name,
         s.name AS service_name
-        FROM appointments a
-        LEFT JOIN users st
+        FROM final_project.appointments a
+        LEFT JOIN final_project.users st
             ON a.stylist_id = st.id
-        JOIN services s
+        JOIN final_project.services s
             ON a.service_id = s.id
         ORDER BY a.appointment_date
     `;
@@ -143,7 +143,7 @@ const createAppointment = async (appointmentData) => {
     const { customerId, stylistId, serviceId, hairLength, appointmentDate, notes } = appointmentData;
 
     const query = `
-        INSERT INTO appointments (customer_id, stylist_id, service_id, hair_length, appointment_date, notes )
+        INSERT INTO final_project.appointments (customer_id, stylist_id, service_id, hair_length, appointment_date, notes )
         VALUES ($1, $2, $3, $4, $5, $6)
         RETURNING *
     `;
@@ -165,12 +165,12 @@ const createAppointment = async (appointmentData) => {
 /**
  * Delete an apt by ID
  * 
- * @param {number} id The appointment ID
+ * @param {number} appointmentId The appointment ID
  * @returns {Promise<boolean>} True if deleted, false otherwise
 */
 
 const deleteAppointment = async (appointmentId) => {
-    const query = 'DELETE FROM appointments WHERE id = $1';
+    const query = 'DELETE FROM final_project.appointments WHERE id = $1';
     const result = await db.query(query, [appointmentId]);
 
     return result.rowCount > 0;
