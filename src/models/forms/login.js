@@ -16,7 +16,7 @@ const findUserByEmail = async (email) => {
             users.email, 
             users.password_hash, 
             users.created_at,
-            roles.name AS "roleName"
+            roles.role_name AS "roleName"
         FROM final_project.users
         INNER JOIN final_project.roles ON users.role_id = roles.id
         WHERE LOWER(users.email) = LOWER($1)
