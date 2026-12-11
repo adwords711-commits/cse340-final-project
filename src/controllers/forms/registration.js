@@ -136,13 +136,10 @@ const processRegistration = async (req, res) => {
         console.log('registration successful');
         // TODO: Redirect to /register/list to show successful registration
 
-        //if (req.session.returnTo) {
-        //    req.flash('success', 'Registration succesful! Please log in to continue your booking.');
-        //    return res.redirect('/login');
-        //}
-
-        req.flash('sucess', 'Registration succesful! Please log in.');
-
+        if (req.session.returnTo) {
+            req.flash('success', 'Registration succesful! Please log in to continue your booking.');
+            return res.redirect('/login');
+        }
         return res.redirect('/login');
         // NOTE: Later when we add authentication, we'll change this to require login first
     } catch (error) {
