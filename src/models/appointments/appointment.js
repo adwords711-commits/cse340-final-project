@@ -176,11 +176,35 @@ const deleteAppointment = async (appointmentId) => {
     return result.rowCount > 0;
 };
 
+/**
+ * cancels an appointment for a customer
+ * 
+ * @param {number} appointmentId The appointment ID
+ * @param {number} customerId The customer's ID
+ * @returns {Promise<boolean>} True if canceled, false otherwise
+*/
+
+const cancelAppointment = async (appointmentId, customerId) => {
+    
+    const query = `
+        UPDATE final_project.appointments
+        SET status = 'cancelled',
+            updated_at = NOW()
+        WHERE id = $1
+        AND customer_id = $2
+        AND status != 'cancelled'
+    `;
+
+    const result = await db.query(query, [appointmentId, customerId]);
+
+    return result.rowCount > 0;
+};
 export { getAppointmentsByDate,
         getAppointmentsByStylist,
         getAppointmentsByCustomer,
         getAppointmentById,
         getAllAppointments,
         createAppointment,
-        deleteAppointment
+        deleteAppointment,
+        cancelAppointment
  };

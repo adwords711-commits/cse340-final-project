@@ -7,7 +7,8 @@ import {
         getAppointmentsByStylist,
         getAppointmentsByCustomer,
         createAppointment,
-        deleteAppointment
+        deleteAppointment,
+        cancelAppointment
         } from '../../models/appointments/appointment.js';
 
 const router = Router();
@@ -60,13 +61,15 @@ const appointmentsPage = async (req, res, next) => {
 
         // Determines that the user can delete appointments
         const canDelete = roleName === 'Owner' || roleName === 'Stylist';
+        const canCancel = roleName === 'Customer';
 
         // Render the appointments listing page
         res.render('appointments/list', {
             title: 'Appointments',
             appointments: appointments,
             stylists: stylists,
-            canDelete: canDelete
+            canDelete: canDelete,
+            canCancel: canCancel
         });
     } catch (error) {
         // If an error occurs, pass it to Express
@@ -185,6 +188,32 @@ const processDeleteAppointment = async (req, res) => {
 
     res.redirect('/appointments');
 };
+/**
+ * Process appointment cancelation
+ * Customers can only cancel their own appointments.
+ */
+const processCancelAppointment = async (req, res) => {
+    const appointmentId = parseInt(req.params.appointmentId);
+    const customerId = req.session.user.id;
+
+    try {
+        // Retrieve the appointment
+        const cancelled = await cancelAppointment(appointmentId, customerId);
+
+        if (cancelled) {
+            req.flash('success', 'Appointment cancelled successfully.');
+        } else {
+            req.flash('error', 'Appointment not found or cannot be cancelled.');
+        }
+
+
+    }catch (error) {
+        console.error('Error cancelling appointment:', error);
+        req.flash('error', 'An error occurred while cancelling the appointment.');
+    }
+
+    res.redirect('/appointments');
+};
 
 // Appointment routes
 router.get('/', appointmentsPage);
@@ -192,6 +221,7 @@ router.get('/:appointmentId', appointmentDetailPage);
 
 router.post('/', appointmentValidation, processAppointment);
 router.post('/:appointmentId/delete', processDeleteAppointment);
+router.post('/:appointmentId/cancel', processCancelAppointment);
 
 
 
@@ -203,5 +233,6 @@ export {
     appointmentsPage, 
     appointmentDetailPage, 
     processAppointment,
-    processDeleteAppointment
+    processDeleteAppointment,
+    processCancelAppointment
 };
