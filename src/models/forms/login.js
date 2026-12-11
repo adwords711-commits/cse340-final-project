@@ -8,6 +8,7 @@ import db from '../db.js';
  * @returns {Promise<Object|null>} User object with password hash or null if not found
  */
 const findUserByEmail = async (email) => {
+    
     const query = `
         SELECT 
             users.id, 
@@ -16,13 +17,17 @@ const findUserByEmail = async (email) => {
             users.email, 
             users.password_hash, 
             users.created_at,
-            roles.role_name AS "roleName"
+            roles.name AS "roleName"
         FROM final_project.users
         INNER JOIN final_project.roles ON users.role_id = roles.id
         WHERE LOWER(users.email) = LOWER($1)
         LIMIT 1
     `;
+    console.log('Database email search:', email);
+    console.log('Database connected to:', process.env.NODE_ENV);
     const result = await db.query(query, [email]);
+
+    console.log('User found:', result.rows.length);
     return result.rows[0] || null;
 };
 
