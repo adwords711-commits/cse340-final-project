@@ -35,11 +35,11 @@
             }
 
             &:invalid {
-                border-color: #dc3545;
+                border-color: #b3b1b1;
             }
 
             &:valid {
-                border-color: #28a745;
+                border-color: var(--primary-color);
             }
         }
 
