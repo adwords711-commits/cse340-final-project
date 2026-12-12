@@ -10,7 +10,7 @@ import {
     deleteUser
  } from '../../models/forms/registration.js';
 
- import { requireLogin } from '../../middleware/auth.js';
+ import { requireLogin, requireRole } from '../../middleware/auth.js';
 
  const router = Router();
 
@@ -314,7 +314,7 @@ router.post('/', registrationValidation, processRegistration);
 /**
  * GET /register/list - Display all registered users
  */
-router.get('/list', showAllUsers);
+router.get('/list', requireLogin, requireRole('Owner'), showAllUsers);
 
 /**
  * GET /register/:id/edit - Display edit account form

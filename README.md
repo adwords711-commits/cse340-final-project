@@ -1,7 +1,7 @@
 # cse340-final-project
 Final Project
 HAIR SALON
-JHOVANNAS is a full service hair salon. The application has a home page, services page, and appointments for existing and new clients. The app has a contact form, a menu of services and book appointments form. Users register and login to manage their accounts under thre permissions. The custoemr is authorized to view their appointmsnts and cancel, stylists can view appointments assinged to them and delete these appoitments if needed. Finally owners can view all users and appointments, and delete users if needed.
+JHOVANNAS is a full service hair salon. The application has a home page, services page, and appointments for existing and new clients. The app has a contact form, a menu of services and book appointments form. Users register and login to manage their accounts under three user permissions. The custoemr is authorized to view their appointmsnts and cancel, stylists can view appointments assinged to them and delete these appoitments if needed. Finally owners can view all users and appointments, and delete users if needed.
 
 TECHNOLOGY USED 
 Node.js, Express.js backend, PostgreSQL, and EJS template engine
@@ -11,8 +11,8 @@ Node.js, Express.js backend, PostgreSQL, and EJS template engine
 
 
 USER ROLES 
-OWNER    :  Can view and delete users. Owner can view all appointments and details
-STYLIST  :  Can view and view and delete appointments of customers
+OWNER    :  Can view and delete users. Owner can view and delete appointments
+STYLIST  :  Can view and delete appointments but can not see apt details
 CUSTOMER :  Can view and cancel their own appointments
 
 

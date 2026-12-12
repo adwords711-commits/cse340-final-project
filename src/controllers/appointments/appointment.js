@@ -69,7 +69,8 @@ const appointmentsPage = async (req, res, next) => {
             appointments: appointments,
             stylists: stylists,
             canDelete: canDelete,
-            canCancel: canCancel
+            canCancel: canCancel,
+            roleName: roleName
         });
     } catch (error) {
         // If an error occurs, pass it to Express
@@ -91,6 +92,19 @@ const appointmentDetailPage = async (req, res, next) => {
         const err = new Error(`Appointment ${appointmentId} not found`);
         err.status = 404;
         return next(err);
+    }
+
+    // Check if loogged-in user has permission to view the appointment
+    const user = req.session.user;
+
+    const canView =
+        user.roleName === 'Owner' ||
+        (user.roleName === 'Sylist' && appointment.stylist_id === user.id) ||
+        (user.roleName === 'Customer' && appointment.customer_id === user.id);
+        
+    if (!canView) {
+        req.flash('error', 'You do not have permission to view this appointment.');
+        return res.redirect('/appointments');
     }
 
     res.render('appointments/detail', {

@@ -20,7 +20,9 @@
 
                 
                 <div class="user-actions">
-                <a href="/appointments/<%= appointment.id %>">View Details</a>
+                <% if (roleName !== 'Stylist') { %>
+                    <a href="/appointments/<%= appointment.id %>">View Details</a>
+                <% } %>                    
                 
                     <% if (canDelete) { %>
                         <form method="POST" action="/appointments/<%= appointment.id %>/delete" style="display: inline;">
