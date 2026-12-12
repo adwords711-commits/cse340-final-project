@@ -25,6 +25,9 @@ const PORT = process.env.PORT || 3000;
  */
 const app = express();
 
+// Trust render reverse proxy
+app.set('trust proxy', 1);
+
 // Initialize PostgreSQL session store
 const pgSession = connectPgSimple(session);
 
